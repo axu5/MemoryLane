@@ -144,12 +144,11 @@ function BottomNav() {
 function Tabs({ active }: { active: string }) {
   const tabs = [
     ["Recent", "/memories"],
-    ["Timeline", "/memories"],
     ["People", "/memories/people"],
     ["Themes", "/memories/themes"],
   ] as const;
   return (
-    <div className="mt-4 grid grid-cols-4 rounded-full bg-card p-1 text-center text-xs font-black shadow-card">
+    <div className="mt-4 grid grid-cols-3 rounded-full bg-card p-1 text-center text-xs font-black shadow-card">
       {tabs.map(([tab, href]) => (
         <Link key={tab} href={href} className={cn("rounded-full py-2 text-muted-foreground", tab === active && "bg-sage text-primary")}>
           {tab}

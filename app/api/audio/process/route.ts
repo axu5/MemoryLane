@@ -17,7 +17,7 @@ const knownPersonSchema = z.object({
 const identitySchema = z.object({
   displayName: z.string().describe("A real known person name, or a playful pseudonym if identity is uncertain."),
   isPseudonym: z.boolean(),
-  relationshipHint: z.string().optional().describe("Example: grandfather of Aleksanteri Aho, aunt of Maya, family friend."),
+  relationshipHint: z.string().nullable().describe("Example: grandfather of Aleksanteri Aho, aunt of Maya, family friend. Use null if unknown."),
   confidence: z.enum(["low", "medium", "high"]),
   reason: z.string(),
 });
@@ -43,8 +43,8 @@ const analysisSchema = z.object({
   peopleMentioned: z.array(
     z.object({
       name: z.string(),
-      relationshipOrRole: z.string().optional(),
-      isPseudonym: z.boolean().default(false),
+      relationshipOrRole: z.string().nullable(),
+      isPseudonym: z.boolean(),
       needsConfirmation: z.boolean(),
     }),
   ),

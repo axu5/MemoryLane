@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-newsreader);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --shadow-card: 0 10px 30px rgb(35 47 39 / 0.08);
+  --shadow-soft: 0 16px 40px rgb(20 69 45 / 0.18);
+}
+
+:root {
+  --background: #f6efe3;
+  --foreground: #183b2a;
+  --card: #fffdf8;
+  --card-foreground: #183b2a;
+  --primary: #13452d;
+  --primary-foreground: #fffdf8;
+  --secondary: #e8f2e2;
+  --secondary-foreground: #183b2a;
+  --muted: #efe7d7;
+  --muted-foreground: #718073;
+  --accent: #e3f0dd;
+  --accent-foreground: #183b2a;
+  --destructive: #a65050;
+  --border: #ded3bf;
+  --input: #ded3bf;
+  --ring: #2d744c;
+  --forest: #123f2b;
+  --sage: #e5f1df;
+  --cream: #f6efe3;
+  --beige: #e9dfcc;
+  --gold: #bd9442;
+  --gold-foreground: #6b4b13;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 14% 0%, rgb(225 240 219 / 0.8), transparent 27rem),
+    linear-gradient(180deg, #f6efe3 0%, #efe5d4 100%);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+code {
+  background: var(--beige);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.35rem;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}

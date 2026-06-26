@@ -58,10 +58,26 @@ const analysisSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  try {
+    return await handleProcess(request);
+  } catch (error) {
+    // Surface a real, actionable message instead of letting Next.js return a
+    // bare 500 with no body (which the client renders as a useless generic error).
+    console.error("[audio/process] failed", error);
+    const message = error instanceof Error ? error.message : "Could not process this audio";
+    return Response.json({ error: message }, { status: 500 });
+  }
+}
+
+async function handleProcess(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers });
 
   if (!session) {
     return Response.json({ error: "Google sign-in is required before uploading audio" }, { status: 401 });
+  }
+
+  if (!process.env.OPENAI_API_KEY) {
+    return Response.json({ error: "Audio transcription is not configured (missing OPENAI_API_KEY)" }, { status: 503 });
   }
 
   const formData = await request.formData();
@@ -69,6 +85,10 @@ export async function POST(request: Request) {
 
   if (!(audio instanceof File)) {
     return Response.json({ error: "audio file is required" }, { status: 400 });
+  }
+
+  if (audio.size === 0) {
+    return Response.json({ error: "The recording was empty. Please try recording again." }, { status: 400 });
   }
 
   const knownPeopleValue = formData.get("knownPeople");

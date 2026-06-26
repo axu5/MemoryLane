@@ -46,15 +46,35 @@ export function useApproveMemory() {
   });
 }
 
+// OpenAI's transcription endpoint infers the audio format from the filename
+// extension, so the extension must match the bytes we actually recorded.
+// Browsers differ: Chrome records audio/webm, Safari/iOS records audio/mp4.
+const MIME_EXTENSIONS: Record<string, string> = {
+  "audio/webm": "webm",
+  "audio/ogg": "ogg",
+  "audio/mp4": "mp4",
+  "audio/mpeg": "mp3",
+  "audio/mpga": "mp3",
+  "audio/wav": "wav",
+  "audio/x-wav": "wav",
+};
+
+function extensionForType(type: string): string {
+  // Strip codec params, e.g. "audio/webm;codecs=opus" -> "audio/webm".
+  const base = type.split(";")[0].trim().toLowerCase();
+  return MIME_EXTENSIONS[base] ?? "webm";
+}
+
 /** Uploads a recorded blob or picked file to the AI ingest pipeline. */
 export function useIngestAudio() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: File | Blob) => {
+      const type = input.type || "audio/webm";
       const file =
         input instanceof File
           ? input
-          : new File([input], `recording-${Date.now()}.webm`, { type: input.type || "audio/webm" });
+          : new File([input], `recording-${Date.now()}.${extensionForType(type)}`, { type });
 
       const formData = new FormData();
       formData.append("audio", file);
